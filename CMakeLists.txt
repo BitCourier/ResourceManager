@@ -9,7 +9,7 @@ add_executable(embed_resource src/embed_resource.cpp)
 set(RESOURCE_MANAGER_INCLUDE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/include" PARENT_SCOPE)
 
 # this file contains defenition for ResourceHandle constructor
-set(RESOURCE_MANAGER_RESOURCES_CONFIG_FILE "RM_generated_files/__resources__config.cpp" PARENT_SCOPE)
+set(RESOURCE_MANAGER_RESOURCES_CONFIG_FILE "${CMAKE_CURRENT_BINARY_DIR}/RM_generated_files/__resources__config.cpp" PARENT_SCOPE)
 
 function(rm_embed_resources output_resources_list)
   if(${ARGC} EQUAL 1)
@@ -19,7 +19,7 @@ function(rm_embed_resources output_resources_list)
     set(output_files_list)
     foreach(input_file_name ${ARGN})
       file(RELATIVE_PATH relative_to_binary_input_file_name "${CMAKE_BINARY_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/${input_file_name}")
-      set(output_file_name "RM_generated_files/${input_file_name}.cpp")
+      set(output_file_name "${CMAKE_CURRENT_BINARY_DIR}/RM_generated_files/${input_file_name}.cpp")
       get_filename_component(output_file_dir ${output_file_name} DIRECTORY)
 
       # this runs only if input_file_name file changed since last time or output_file_name doesnt exist
